@@ -1,8 +1,8 @@
+
 (function () {
   'use strict';
   var d = document;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   var COUNTER = window.RM_COUNTER || null;
   window.rmEvents = window.rmEvents || [];
   function send(name, el) {
@@ -14,14 +14,12 @@
     var el = e.target.closest && e.target.closest('[data-ev]');
     if (el && el.getAttribute('data-ev') !== 'work_compare') send(el.getAttribute('data-ev'), el);
   });
-
   var menu = d.querySelector('.menu');
   if (menu) {
     d.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
     menu.querySelectorAll('.menu-p a').forEach(function (a) { a.addEventListener('click', function () { menu.open = false; }); });
   }
-
   var dlg = d.getElementById('zoom');
   if (dlg && typeof dlg.showModal === 'function') {
     var zb = d.getElementById('zoom-box'), zc = d.getElementById('zoom-cap'), zn = d.getElementById('zoom-n');
@@ -33,7 +31,7 @@
       var a = group[idx], im = a.querySelector('img');
       zb.classList.remove('is-zoomed');
       zi.src = a.getAttribute('href');
-      zi.alt = im ? im.alt : '';
+      zi.alt = im ? im.alt : (a.getAttribute('data-cap') || '');
       zc.textContent = a.getAttribute('data-cap') || '';
       zn.textContent = group.length > 1 ? (idx + 1) + ' / ' + group.length : '';
       prev.hidden = next.hidden = group.length < 2;
@@ -86,7 +84,6 @@
     });
     zi.addEventListener('dragstart', function (e) { e.preventDefault(); });
   }
-
   d.querySelectorAll('.vid-btn').forEach(function (b) {
     b.hidden = false;
     var pa = b.parentNode.querySelector('.vid-poster');
@@ -105,7 +102,6 @@
       v.focus();
     });
   });
-
   d.querySelectorAll('[data-cmp]').forEach(function (fig) {
     var stage = fig.querySelector('.cmp-stage'), ctl = fig.querySelector('.cmp-ctl'), range = ctl.querySelector('input');
     var hint = fig.querySelector('.cmp-hint');
