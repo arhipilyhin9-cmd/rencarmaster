@@ -127,9 +127,9 @@ h3{font-size:24px}
 .top-max:hover{background:var(--red-h)}
 .top-max:active{transform:scale(.98)}
 }
-@media (min-width:1024px) and (max-width:1279px){.top .top-num{display:none}.top-row{gap:10px 12px}.plates-d .plate{min-width:92px;padding:0 14px}.topnav a{padding:0 7px}}
-@media (min-width:1280px) and (max-width:1339px){.top-row{gap:10px 14px}}
-@media (min-width:1280px){.plates-d .plate{min-width:108px}.topnav{margin-left:6px}.topnav a{padding:0 12px;font-size:16px}}
+@media (min-width:1024px) and (max-width:1399px){.top .top-num{display:none}.top-row{gap:10px 12px}.plates-d .plate{min-width:92px;padding:0 14px}.topnav a{padding:0 7px}}
+@media (min-width:1200px) and (max-width:1399px){.plates-d .plate{min-width:104px}.topnav{margin-left:6px}.topnav a{padding:0 12px}}
+@media (min-width:1400px){.plates-d .plate{min-width:108px}.topnav{margin-left:6px}.topnav a{padding:0 12px;font-size:16px}}
 .hero{position:relative;padding-bottom:8px}
 .hero-stage{position:relative}
 .hero-vis{position:relative;margin:0}
