@@ -640,3 +640,12 @@ mask-image:linear-gradient(to right,transparent 0,#000 34%),linear-gradient(to t
 @media (min-width:768px){.kh-b{display:flex;align-items:center;justify-content:space-between;gap:24px}.kh-b .fh-price,.kh-b .act{margin:0}}
 @media (max-width:767px){.ag{grid-template-columns:repeat(2,minmax(0,1fr))}.ag .fp-main{grid-column:1 / -1}.ag .ph:not(.fp-main) img{aspect-ratio:1/1;object-fit:cover}}
 .kuzov-home{padding-top:clamp(4px,1vw,16px)}
+.fary-pr{margin-top:36px}.fary-pr .need{margin-top:18px}@media (min-width:768px){.fary-pr{margin-top:44px}}
+.hg{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:24px}
+.hg .ph{position:relative}
+.hg .ph img{object-fit:cover}
+.hg .ph:first-child img{aspect-ratio:1440/735}
+.hg .ph:last-child img{aspect-ratio:4/3}
+.hl{position:absolute;top:10px;padding:5px 11px;border-radius:4px;background:rgba(9,10,11,.78);color:var(--white);font-size:14px;font-weight:650;line-height:1.3;pointer-events:none}
+.hl-a{left:10px}.hl-b{right:10px}
+@media (min-width:768px){.hg{grid-template-columns:minmax(0,1.47fr) minmax(0,1fr);gap:16px}}
