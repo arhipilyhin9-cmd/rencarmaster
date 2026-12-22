@@ -112,7 +112,7 @@
       v.poster = b.getAttribute('data-poster');
       v.muted = true; v.controls = true; v.playsInline = true; v.loop = true;
       v.setAttribute('playsinline', '');
-      v.setAttribute('aria-label', 'Видео: мастерская изнутри, свет ламп в лаке');
+      v.setAttribute('aria-label', b.getAttribute('data-label'));
       box.innerHTML = '';
       box.appendChild(v);
       var p = v.play(); if (p && p.catch) p.catch(function () {});
