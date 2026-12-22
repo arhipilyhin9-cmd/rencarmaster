@@ -633,3 +633,10 @@ mask-image:linear-gradient(to right,transparent 0,#000 34%),linear-gradient(to t
 .hero-vis::before{animation:none;opacity:0}
 }
 @media (max-width:767px){.fix-row .fix-h{display:contents}.fix-row .fix-h .see{order:9;margin:0}.vid{width:100%}.vid-media img,.vid-media video{aspect-ratio:4/5;object-position:50% 42%}.vid-media video:fullscreen{aspect-ratio:auto;object-fit:contain}}
+.pr-unit{white-space:nowrap}
+.srow-p .pr-unit,.nd .pr-unit{font-size:15px;font-weight:500;color:var(--tx2)}
+.kh-b{margin-top:20px}
+.kh-b .act{margin-top:14px}
+@media (min-width:768px){.kh-b{display:flex;align-items:center;justify-content:space-between;gap:24px}.kh-b .fh-price,.kh-b .act{margin:0}}
+@media (max-width:767px){.ag{grid-template-columns:repeat(2,minmax(0,1fr))}.ag .fp-main{grid-column:1 / -1}.ag .ph:not(.fp-main) img{aspect-ratio:1/1;object-fit:cover}}
+.kuzov-home{padding-top:clamp(4px,1vw,16px)}
