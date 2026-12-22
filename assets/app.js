@@ -60,6 +60,7 @@
         if (seen[key(x)] || x.offsetParent === null || x.closest('details:not([open])')) return false;
         return (seen[key(x)] = 1);
       });
+      d.documentElement.classList.add('zd-lock');
       dlg.showModal();
       show(group.indexOf(a), a.querySelector('img'));
       if (!pushed) { history.pushState({ zoom: 1 }, ''); pushed = true; }
@@ -71,7 +72,7 @@
       if (e.key === 'ArrowRight') show(idx + 1);
     });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener('close', function () { if (pushed) { pushed = false; history.back(); } });
+    dlg.addEventListener('close', function () { d.documentElement.classList.remove('zd-lock'); if (pushed) { pushed = false; history.back(); } });
     window.addEventListener('popstate', function () { if (pushed && dlg.open) { pushed = false; dlg.close(); } });
     zi.addEventListener('click', function (e) {
       if (moved) return;
@@ -80,7 +81,18 @@
       zb.classList.toggle('is-zoomed', on);
       if (on) { zb.scrollLeft = rx * zb.scrollWidth - zb.clientWidth / 2; zb.scrollTop = ry * zb.scrollHeight - zb.clientHeight / 2; }
     });
-    var sx = null, sy = 0, moved = false;
+    var sx = null, sy = 0, moved = false, pan = null;
+    zb.addEventListener('pointerdown', function (e) {
+      if (!zb.classList.contains('is-zoomed')) return;
+      moved = false;
+      if (e.pointerType === 'mouse' && e.button === 0) { e.preventDefault(); pan = { x: e.clientX, y: e.clientY, l: zb.scrollLeft, t: zb.scrollTop }; zb.classList.add('is-pan'); }
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!pan) return;
+      if (Math.abs(e.clientX - pan.x) + Math.abs(e.clientY - pan.y) > 5) moved = true;
+      zb.scrollLeft = pan.l - (e.clientX - pan.x); zb.scrollTop = pan.t - (e.clientY - pan.y);
+    });
+    window.addEventListener('pointerup', function () { if (pan) { pan = null; zb.classList.remove('is-pan'); setTimeout(function () { moved = false; }, 0); } });
     zb.addEventListener('pointerdown', function (e) { if (zb.classList.contains('is-zoomed')) return; sx = e.clientX; sy = e.clientY; moved = false; });
     zb.addEventListener('pointerup', function (e) {
       if (sx === null) return;
@@ -111,7 +123,12 @@
     var stage = fig.querySelector('.cmp-stage'), ctl = fig.querySelector('.cmp-ctl'), range = ctl.querySelector('input');
     var hint = fig.querySelector('.cmp-hint');
     var sent = false, touched = false, demo = null;
-    function paint(v) { stage.style.setProperty('--p', v + '%'); }
+    var tags = ctl.querySelectorAll('.cmp-tag');
+    function paint(v) {
+      stage.style.setProperty('--p', v + '%');
+      var x = stage.clientWidth * v / 100, off = [x < 84, stage.clientWidth - x < 84];
+      tags.forEach(function (t, i) { var s = t.getAttribute(off[i] ? 'data-long' : 'data-short'); if (t.textContent !== s) t.textContent = s; });
+    }
     function set(v) {
       v = Math.max(0, Math.min(100, Math.round(v)));
       range.value = v;
