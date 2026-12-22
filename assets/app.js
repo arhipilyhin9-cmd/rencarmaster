@@ -1,4 +1,3 @@
-
 (function () {
   'use strict';
   var d = document;
@@ -54,7 +53,13 @@
       if (!a) return;
       e.preventDefault();
       var scope = a.closest('section') || d;
-      group = Array.prototype.slice.call(scope.querySelectorAll('a[data-zoom]')).filter(function (x) { return x.offsetParent !== null || x === a; });
+      var key = function (x) { return x.getAttribute('data-key') || x.getAttribute('href'); }, seen = {};
+      seen[key(a)] = 1;
+      group = Array.prototype.slice.call(scope.querySelectorAll('a[data-zoom]')).filter(function (x) {
+        if (x === a) return true;
+        if (seen[key(x)] || x.offsetParent === null || x.closest('details:not([open])')) return false;
+        return (seen[key(x)] = 1);
+      });
       dlg.showModal();
       show(group.indexOf(a), a.querySelector('img'));
       if (!pushed) { history.pushState({ zoom: 1 }, ''); pushed = true; }
